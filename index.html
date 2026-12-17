@@ -884,7 +884,7 @@ button.pring{width:48px;height:48px;padding:0;border:0;border-radius:50%;backgro
 button.pring circle{stroke:color-mix(in srgb,var(--ink) 22%,transparent);stroke-width:4}button.pring .pv{stroke:var(--acc);stroke-width:4.4}button.pring b{font-size:12.5px;font-weight:800;color:var(--ink)}
 .nudge{animation:nudge 2.2s ease-out}@keyframes nudge{0%,60%{box-shadow:0 0 0 3px var(--acc),0 0 22px color-mix(in srgb,var(--acc) 55%,transparent)}100%{box-shadow:0 0 0 3px transparent}}@media(prefers-reduced-motion:reduce){.nudge{animation:none;outline:3px solid var(--acc)}}
 /* dice for decisions */
-.f.hf{position:relative}.fate{position:absolute;right:0;top:-3px;display:inline-grid;place-items:center;grid-auto-flow:column;gap:5px;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--muted);font-size:12px;cursor:pointer;box-shadow:none}.fate:hover,.fate:focus-visible{color:var(--acc);border-color:var(--line);background:var(--panel2)}.fate .ic{width:15px;height:15px}
+.f.hf{position:relative}.fate{position:absolute;right:0;top:-11px;display:inline-grid;place-items:center;grid-auto-flow:column;gap:5px;min-width:26px;height:26px;padding:0 5px;border-radius:8px;background:transparent;border:1px solid transparent;color:var(--muted);font-size:12px;cursor:pointer;box-shadow:none}.fate:hover,.fate:focus-visible{color:var(--acc);border-color:var(--line);background:var(--panel2)}.fate .ic{width:15px;height:15px}
 .wst{grid-template-columns:6.5em 1fr 2.4em 26px}.wst .fate{position:static}.trl{position:relative}.trl .fate{top:-4px;right:2.6em}
 h3 .fate.all{position:static;float:right;margin-top:-2px;font-weight:600}.dprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.dprow .chip{display:inline-flex;align-items:center;gap:5px}.dprow .chip .ic{width:14px;height:14px}
 .orres{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)}.orres>div{flex:1;min-width:0}.orn{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--acc);color:var(--on);font:800 20px var(--hf)}.orres b{font-size:17px}
@@ -4381,6 +4381,8 @@ function ACT32(){return{
 document.addEventListener('click',e=>{if(!document.getElementById('wtmenu'))return;if(!e.target.closest('#wtmenu,[data-act=wtMenu]'))wtMenuClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wtmenu')){wtMenuClose();e.stopPropagation()}},true);
 
+/* dev helper: run giveEmbers(500) in the browser console (F12) */
+window.giveEmbers=function(n){n=+n||500;const st=rwState();st.rw.bal+=n;st.rw.log=[{t:Date.now(),em:n,why:'Debug gift'},...(st.rw.log||[])].slice(0,40);put(st);const c=$('#rwbal');c&&(c.textContent=st.rw.bal);try{render()}catch(e){}return 'Balance: '+st.rw.bal};
 function ACT22(){return{
  desAdd:()=>{const d=get(ui.id),i=$('#desin');if(!d||!i)return;if(!desAddVal(d,i.value))return toast(i.value.trim()?'Already there':'Type a desire first');render();setTimeout(()=>{const n=$('#desin');n&&n.focus();const p=$('.desp');p&&p.scrollIntoView({block:'nearest'})},20)},
  desIdea:el=>{const d=get(ui.id);if(d&&desAddVal(d,el.dataset.v))render()},
