@@ -893,6 +893,12 @@ h3 .fate.all{position:static;float:right;margin-top:-2px;font-weight:600}.dprow{
 .lcard:not(.flipping){perspective:none}.lcard:not(.flipping) .lin{transform-style:flat;transform:none!important;transition:none}
 .lcard:not(.flipping) .lback{transform:none}.lcard:not(.flipping):not(.flipped) .lback{display:none}.lcard:not(.flipping).flipped .lfront{display:none}
 .lcard.nt .lin{transition:none!important}
+
+.dpills{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.dplab{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-right:4px}.dplab .ic{width:15px;height:15px;color:var(--acc)}
+.dpill{display:inline-flex;align-items:stretch;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
+.dpill>button{border:0;background:transparent;box-shadow:none;border-radius:0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;color:var(--ink);font:inherit;cursor:pointer}.dpill>button:hover,.dpill>button:focus-visible{background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.dpill .ic{width:16px;height:16px;color:var(--acc)}.dpill b{font-weight:700}.dpill small{color:var(--muted);font-size:12px}.dpill .x{padding:6px 9px 6px 7px;border-left:1px solid var(--line);color:var(--muted)}.dpill .x .ic{width:13px;height:13px;color:inherit}
 </style>
 
 <div id="toast" role="status"></div>
@@ -1174,9 +1180,26 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 function av(d,cls=''){const u=safe(d&&d.img);return u?`<span class="av ${cls}"><img src="${esc(u)}" alt=""${frAttr(d&&d.imgF,'round')}></span>`:`<span class="av ${cls}" style="--h:${hue(d&&d.id)}">${esc(initials(d&&d.name))}</span>`}
 function yr(y){const c=W()&&W().calendar;return num(y)?y+(c?' '+c:''):''}
 let modalFn=null,modalDone=null;
-function openModal(fn,done,cls){try{hidePop();closeCtx()}catch(e){}modalFn=fn;modalDone=done||null;$('#mdl').className='dlg'+(cls?' '+cls:'');$('#mdl').innerHTML=fn();$('#mov').hidden=false;const f=$('#mdl').querySelector('[autofocus],input,textarea');f&&f.focus()}
+function openModal(fn,done,cls){mDirty=false;try{hidePop();closeCtx()}catch(e){}modalFn=fn;modalDone=done||null;$('#mdl').className='dlg'+(cls?' '+cls:'');$('#mdl').innerHTML=fn();$('#mov').hidden=false;const f=$('#mdl').querySelector('[autofocus],input,textarea');f&&f.focus()}
 function refreshModal(){if(modalFn)$('#mdl').innerHTML=modalFn()}
-function closeModal(){$('#mov').hidden=true;$('#mdl').innerHTML='';modalFn=null;const d=modalDone;modalDone=null;d&&d();}
+function closeModal(){mDirty=false;const dc=document.getElementById('dcf');dc&&dc.remove();$('#mov').hidden=true;$('#mdl').innerHTML='';modalFn=null;const d=modalDone;modalDone=null;d&&d();}
+/* ---- don't lose work: ask before closing a modal that has unsaved input ---- */
+let mDirty=false;
+const NODIRTY='[data-f],[data-doc],[data-rwoff],[data-ivdark],[data-orsrc],[data-autofile],[data-gi],[type=search],[type=file],#orq,#orl';
+document.addEventListener('input',e=>{const t=e.target;if(!e.isTrusted||!t.closest||!t.closest('#mdl'))return;if(t.matches('input,textarea,select')&&!t.matches(NODIRTY))mDirty=true},true);
+function modalIsDirty(){if($('#mov').hidden)return false;if(typeof WZ!=='undefined'&&WZ&&WZ.snap!==undefined&&JSON.stringify(WZ.draft)!==WZ.snap)return true;return mDirty}
+function wzCanSave(){return typeof WZ!=='undefined'&&WZ&&!WZ.resume&&!$('#mov').hidden&&!!W()}
+function wzDraftSave(){if(!wzCanSave())return false;let d=WZ.draftId&&get(WZ.draftId);if(!d)d={id:uid(),type:'wizdraft',world:ui.world};d.key=WZ.key;d.draft=JSON.parse(JSON.stringify(WZ.draft));d.step=WZ.step;d.seen=[...(WZ.seen||[])];put(d);return true}
+function dismissModal(){if(!modalIsDirty()){closeModal();return}if($('#dcf'))return;const sv=wzCanSave();
+ const o=document.createElement('div');o.className='ov';o.id='dcf';o.style.zIndex=130;o.innerHTML=`<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dcft" style="max-width:460px"><h2 id="dcft">${sv?'Save your progress?':'Close without saving?'}</h2><p class="mut">${sv?'Your work will be lost if you don’t save it. A saved draft waits under “In progress” so you can finish it later.':'You haven’t saved this yet — your work will be lost if you close it now.'}</p><div class="row" style="justify-content:flex-end;gap:8px;flex-wrap:wrap"><button data-dcf="drop">Discard it</button><button data-dcf="keep"${sv?'':' class="pri"'}>Keep editing</button>${sv?'<button class="pri" data-dcf="save">Save for later</button>':''}</div></div>`;
+ o.addEventListener('click',e=>{const b=e.target.closest('[data-dcf]');if(b){const k=b.dataset.dcf;o.remove();if(k==='drop')closeModal();else if(k==='save'){const ok=wzDraftSave();closeModal();if(ok){toast('Saved — pick it up from “In progress”');render()}}else{const f=$('#mdl').querySelector('input:not([type=hidden]),textarea,select');f&&f.focus()}}else if(e.target===o)o.remove()});
+ document.body.appendChild(o);o.querySelector(sv?'[data-dcf=save]':'[data-dcf=keep]').focus()}
+/* ---- in-progress wizards ---- */
+const DPV={overview:null,workshop:null,characters:['quick','character'],codex:'not-char'};
+function wzDraftBar(){if(!(ui.view in DPV)||!W())return '';const f=DPV[ui.view];
+ const L=docs('wizdraft').filter(d=>d.world===ui.world&&WIZ[d.key]&&(!f||(f==='not-char'?!['quick','character'].includes(d.key):f.includes(d.key)))).sort((a,b)=>(b.updated||0)-(a.updated||0));
+ if(!L.length)return '';
+ return `<div class="dpills" role="region" aria-label="Wizards in progress"><span class="dplab">${I('spark')}In progress</span>${L.map(d=>{const def=WIZ[d.key],nm=String(gv(d.draft||{},def.req)||'').trim()||'Untitled';return `<span class="dpill"><button type="button" data-act="wzDraftOpen" data-id="${esc(d.id)}" title="Continue the ${esc(def.title.toLowerCase())}">${I(def.icon)}<b>${esc(nm)}</b><small>${esc(def.title)} · step ${Math.min((d.step||0)+1,def.steps.length)} of ${def.steps.length}</small></button><button type="button" class="x" data-act="wzDraftDel" data-id="${esc(d.id)}" aria-label="Delete the draft ${esc(nm)}">${I('x')}</button></span>`}).join('')}</div>`}
 function ask(msg,ok='Delete'){return new Promise(res=>{openModal(()=>`<h2>${esc(msg)}</h2><p class="mut">This can’t be undone.</p><div class="row"><button data-act="closeModal">Cancel</button><button class="pri" data-act="askOk">${esc(ok)}</button></div>`,()=>res(ask.ok));ask.ok=false})}
 function pickFile(accept){return new Promise(res=>{const f=$('#fpick');f.value='';f.accept=accept;f.onchange=()=>res(f.files[0]||null);f.click()})}
 function readURL(blob){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
@@ -1203,7 +1226,7 @@ function chrome(){
   +grp('toys','Misc and toys',rwSide()+toysSide(),false);sync();try{rwView(ui.view)}catch(e){}}
 function navShut(){try{return new Set(JSON.parse(localStorage.getItem('overworld.navshut')||'[]'))}catch(e){return new Set()}}
 const V={};
-function render(){flushWrite();S.pendingRender=false;hidePop();closeCtx();if(ui.view!=='home'&&ui.view!=='look'&&!W()){ui.view='home';ui.world=null}chrome();const r=(V[ui.view]||V.home)();const m=$('#main');m.innerHTML=typeof r==='string'?r:r.h;r.m&&r.m();document.title=(W()?W().name+' · ':'')+'OverWorld'}
+function render(){flushWrite();S.pendingRender=false;hidePop();closeCtx();if(ui.view!=='home'&&ui.view!=='look'&&!W()){ui.view='home';ui.world=null}chrome();const r=(V[ui.view]||V.home)();const m=$('#main');let bar='';try{bar=wzDraftBar()}catch(e){}m.innerHTML=bar+(typeof r==='string'?r:r.h);r.m&&r.m();document.title=(W()?W().name+' · ':'')+'OverWorld'}
 function go(v,extra={}){Object.assign(ui,{view:v},extra);render();window.scrollTo(0,0)}
 
 /* ---------- home ---------- */
@@ -1774,7 +1797,7 @@ const WIZ={
   {t:'Cast and arc',q:[{k:'pro',l:'Protagonist',t:'ref',kind:'character'},{k:'ant',l:'Antagonist',t:'ref',kind:'character'},{k:'cast',l:'Other key characters',t:'refs',kinds:['character']},{k:'arc',l:'Protagonist’s arc',t:'sel',o:ARCS},{k:'lie',l:'The lie they believe at the start',t:'area',ideas:'lie'},{k:'truth',l:'The truth they must learn',t:'area',ideas:'truth'}]}],done:makeStory}
 };
 let WZ=null;
-function wizard(key,draft){WZ={def:WIZ[key],key,step:0,seen:new Set([0]),draft:JSON.parse(JSON.stringify(draft||{}))};openModal(wzRender,()=>{WZ=null},'wide')}
+function wizard(key,draft){WZ={def:WIZ[key],key,step:0,seen:new Set([0]),draft:JSON.parse(JSON.stringify(draft||{}))};WZ.snap=JSON.stringify(WZ.draft);openModal(wzRender,()=>{WZ=null},'wide')}
 function wzRender(){if(!WZ)return '';const{def,step,draft}=WZ,st=def.steps[step],last=step===def.steps.length-1;
  return `<div class="wzh"><span class="kindtag">${I(def.icon)}${esc(def.title)}</span><button class="ghost" data-act="closeModal" aria-label="Close">${I('x')}</button></div>
  ${def.steps.length>1?`<ol class="wsteps">${def.steps.map((s,i)=>`<li class="${i===step?'on':i<step?'done':''}"><button class="ghost" data-act="wzTo" data-i="${i}">${i+1}. ${esc(s.t)}</button></li>`).join('')}</ol>`:''}
@@ -2591,7 +2614,7 @@ const ACT={
  saveSearch:()=>{const q=$('#sq').value.trim();if(!q)return;const s=settings();if(!get('settings'))S.docs.set('settings',s);if(!(s.saved||[]).includes(q))s.saved=[...(s.saved||[]),q];put(s);runSearch();toast('Search saved')},
  runSaved:el=>{$('#sq').value=(settings().saved||[])[+el.dataset.i]||'';runSearch()},
  delSaved:el=>{const s=settings();s.saved=(s.saved||[]).filter((_,i)=>i!==+el.dataset.i);put(s);runSearch()},
- closeModal,askOk:()=>{ask.ok=true;closeModal()}
+ closeModal:dismissModal,askOk:()=>{ask.ok=true;closeModal()}
 };
 /* ---------- manuscript: books, chapters, scene cards ---------- */
 const CST=[['outline','Outlining','#e58a35'],['writing','Writing','#c9a227'],['done','Finished','#3fae6a']];
@@ -3148,9 +3171,11 @@ function ACT9(){return{
   const blank=wzBlankSteps(def,draft,seen);const res=wzRun(def,draft);let doc=res.main;
   if(resumeId&&get(resumeId)&&doc){doc=wzMergeInto(get(resumeId),res)}
   if(doc&&doc.type!=='event'){if(early&&blank.length){doc.wiz={key,draft:JSON.parse(JSON.stringify(draft)),blank,base:null};doc.wiz.base=wzSnap(doc)}else delete doc.wiz;put(doc)}
-  closeModal();if(resumeId&&doc){go(doc.type==='story'?'story':'entry',doc.type==='story'?{storyId:doc.id}:{id:doc.id})}else res.nav&&res.nav();
+  const dId=WZ.draftId;closeModal();if(dId)del(dId);if(resumeId&&doc){go(doc.type==='story'?'story':'entry',doc.type==='story'?{storyId:doc.id}:{id:doc.id})}else res.nav&&res.nav();
   toast(resumeId?(doc&&doc.wiz?'Saved — you can continue again later':'All done'):(doc&&doc.wiz?'Created — you can continue the wizard from its page':'Created'))},
  wzResume:el=>wzResume(el.dataset.id),
+ wzDraftOpen:el=>{const d=get(el.dataset.id);if(!d||!WIZ[d.key])return;if(!$('#mov').hidden)closeModal();WZ={def:WIZ[d.key],key:d.key,step:Math.min(d.step||0,WIZ[d.key].steps.length-1),seen:new Set(d.seen||[0]),draft:JSON.parse(JSON.stringify(d.draft||{})),draftId:d.id};WZ.snap=JSON.stringify(WZ.draft);openModal(wzRender,()=>{WZ=null},'wide')},
+ wzDraftDel:async el=>{const id=el.dataset.id;if(await ask('Delete this draft?')){del(id);render()}},
  wzDismiss:el=>{const d=get(el.dataset.id);if(!d)return;delete d.wiz;put(d);render()}
 }}
 /* ---------- framing: pan / zoom an image inside its crop ---------- */
@@ -4272,7 +4297,7 @@ document.addEventListener('dragend',()=>{if(!desDrag)return;desDrag.classList.re
 function ACT21(){return{gZoom:el=>mountGraph.zoom&&mountGraph.zoom(+el.dataset.z),gFit:()=>mountGraph.fit&&mountGraph.fit()}}
 Object.assign(ACT,ACT2(),ACT3(),ACT4(),ACT5(),ACT6(),ACT7(),ACT8(),ACT9(),ACT10(),ACT11(),ACT12(),ACT13(),ACT14(),ACT15(),ACT16(),ACT17(),ACT18(),ACT19(),ACT20(),ACT21(),ACT22(),ACT23(),ACT24(),ACT25(),ACT26(),ACT27(),ACT28(),ACT29(),ACT30(),ACT31());
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='BUTTON'||el.tagName==='g'||el.dataset.act){const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el);try{rwAct(el.dataset.act)}catch(er){}if(el.closest('#ctx'))closeCtx()}}});
-$('#mov').addEventListener('click',e=>{if(e.target.id==='mov')closeModal()});
+$('#mov').addEventListener('click',e=>{if(e.target.id==='mov')dismissModal()});
 $('#sov').addEventListener('click',e=>{if(e.target.id==='sov')closeSearch()});
 
 document.addEventListener('input',e=>{const el=e.target;if(wstatInput(el)||guideInput(el)||refAddInput(el)||rollInput(el)||wizInput(el)||impInput(el)||sceneInput(el)||writeInput(el)||boardInput(el)||metaInput(el)||mediaInput(el)||frameInput(el)||trayInput(el)||sovInput(el)||listInput(el)||scaleInput(el)||groupInput(el))return;
@@ -4310,7 +4335,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();saveProject(e.shiftKey);return}
  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='o'){e.preventDefault();openProject();return}
  if(e.altKey&&e.key==='ArrowLeft'&&(ui.hist||[]).length&&!e.target.matches('input,textarea,[contenteditable=true]')){e.preventDefault();return goBack()}
- if(e.key==='Escape'){if(!$('#ctx').hidden)return closeCtx();if(!$('#tpop').hidden)return hidePop();if(!$('#mov').hidden)closeModal();else if(!$('#sov').hidden)closeSearch();else if(mv.add)ACT.pinMode();return}
+ if(e.key==='Escape'){const dcf=document.getElementById('dcf');if(dcf){dcf.remove();return}if(!$('#ctx').hidden)return closeCtx();if(!$('#tpop').hidden)return hidePop();if(!$('#mov').hidden)dismissModal();else if(!$('#sov').hidden)closeSearch();else if(mv.add)ACT.pinMode();return}
  if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&!e.altKey&&!e.target.matches('input,textarea,select,.lineup,[contenteditable=true]')){const d=e.key==='ArrowRight'?1:-1;if(LB&&!$('#mov').hidden){e.preventDefault();return ACT.gStep({dataset:{p:'lb',d}})}if(ui.view==='characters'&&ui.cview==='gallery'&&$('#mov').hidden){e.preventDefault();return ACT.gStep({dataset:{p:'g',d}})}}
  if(e.key==='/'&&!e.target.matches('input,textarea,select,[contenteditable=true]')){e.preventDefault();openSearch()}
  if(e.key==='Enter'&&e.target.id==='ntrait'){ACT.addTrait()}
