@@ -899,6 +899,22 @@ h3 .fate.all{position:static;float:right;margin-top:-2px;font-weight:600}.dprow{
 .dpill{display:inline-flex;align-items:stretch;border-radius:99px;background:var(--panel2);border:1px solid var(--line);overflow:hidden}
 .dpill>button{border:0;background:transparent;box-shadow:none;border-radius:0;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;color:var(--ink);font:inherit;cursor:pointer}.dpill>button:hover,.dpill>button:focus-visible{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .dpill .ic{width:16px;height:16px;color:var(--acc)}.dpill b{font-weight:700}.dpill small{color:var(--muted);font-size:12px}.dpill .x{padding:6px 9px 6px 7px;border-left:1px solid var(--line);color:var(--muted)}.dpill .x .ic{width:13px;height:13px;color:inherit}
+
+/* writing toys */
+#wtfx{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:57}
+.wtb{display:inline-flex;align-items:center;gap:2px;padding:6px 8px}.wtb .ic{width:16px;height:16px}.wtb .ic+.ic{width:12px;height:12px;opacity:.7}
+.wtmenu{position:fixed;z-index:95;min-width:270px;max-width:calc(100vw - 16px);padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0004}
+.wtmh{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:6px 10px}
+.wtrow{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:10px;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ink);font:inherit;box-shadow:none}
+.wtrow:hover,.wtrow:focus-visible{background:var(--panel2)}.wtrow .wtl{flex:1;min-width:0}.wtrow small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.wtrow.lock{opacity:.75}.wtrow.more{border-top:1px solid var(--line);border-radius:0 0 10px 10px;margin-top:4px;color:var(--acc);font-weight:600}.wtrow .ic{width:17px;height:17px;flex:none}
+.wti{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--panel2);color:var(--acc);flex:none}.wti.big{width:44px;height:44px;border-radius:12px}.wti.big .ic{width:22px;height:22px}
+.wtlist{display:grid;gap:2px;margin:6px 0 14px}
+.shoptabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}.shoptabs .chip.on,.wtact .chip.on{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.wtcards{display:grid;gap:10px;margin-top:10px}.wtc{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}.wtc .wtl{flex:1;min-width:0}.wtact{display:flex;gap:6px;flex:none;align-items:center}.wtact .chip{display:inline-flex;align-items:center;gap:5px}.wtact .chip .ic{width:14px;height:14px}
+body.wt-candle .wpagewrap{position:relative}
+body.wt-candle .wpagewrap::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 30%,rgba(255,196,110,.16),transparent 62%),radial-gradient(ellipse at 50% 130%,rgba(90,40,0,.2),transparent 70%);box-shadow:inset 0 0 90px rgba(255,160,60,.14);animation:wtflick 3.6s ease-in-out infinite alternate}
+@keyframes wtflick{0%{opacity:.7}18%{opacity:1}35%{opacity:.82}60%{opacity:.98}100%{opacity:.76}}@media(prefers-reduced-motion:reduce){body.wt-candle .wpagewrap::after{animation:none}}
 </style>
 
 <div id="toast" role="status"></div>
@@ -924,7 +940,7 @@ const num=v=>typeof v==='number'&&isFinite(v);
 const byName=(a,b)=>String(a.name||'').localeCompare(String(b.name||''));
 
 const P={
-ember:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 .2-3-1-5.5 0-8z"/>',
+chevd:'<path d="m6 9 6 6 6-6"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',ember:'<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.8 1.2 2.8 2.5 3 .2-3-1-5.5 0-8z"/>',
 check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
 bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
 heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
@@ -2693,7 +2709,7 @@ function mentionsIn(c){const txt=' '+htmlText(c.html).toLowerCase()+' ';const ou
  return out.sort((a,b)=>b.n-a.n)}
 function writeHtml(b){const chs=chaptersOf(b);let c=get(ui.chId);if(!c||c.book!==b.id)c=chs[0];if(!c)return `<div class="panel"><p>No chapters yet.</p><button class="pri" data-act="chNew" data-b="${esc(b.id)}">${I('plus')}Add a chapter</button></div>`;ui.chId=c.id;
  return `<div class="wlay${ui.focus?' focus':''}" id="wlay"><nav class="wch" aria-label="Chapters">${chs.map(x=>`<button class="wci${x.id===c.id?' on':''}" data-act="chOpen" data-id="${esc(x.id)}"><span class="cdot" style="--c:${stCol(x.status)}" data-tip="${stName(x.status)}"></span><span class="wcn">${esc(x.title)}</span><small>${(x.words||0).toLocaleString()}</small></button>`).join('')}<button class="wci add" data-act="chNew" data-b="${esc(b.id)}">${I('plus')}Add chapter</button></nav>
- <div class="wmain"><div class="wbar"><input class="wtitle" data-doc="${esc(c.id)}" data-f="title" value="${esc(c.title)}" aria-label="Chapter title"><select data-doc="${esc(c.id)}" data-f="status" data-after="re" aria-label="Chapter status" style="width:auto">${CST.map(([k,l])=>`<option value="${k}"${c.status===k?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span>${fmtBar()}<button class="ghost ib" data-act="wFocus" aria-label="${ui.focus?'Show side panels':'Focus mode: hide side panels'}">${I(ui.focus?'fit':'focus')}</button></div>
+ <div class="wmain"><div class="wbar"><input class="wtitle" data-doc="${esc(c.id)}" data-f="title" value="${esc(c.title)}" aria-label="Chapter title"><select data-doc="${esc(c.id)}" data-f="status" data-after="re" aria-label="Chapter status" style="width:auto">${CST.map(([k,l])=>`<option value="${k}"${c.status===k?' selected':''}>${l}</option>`).join('')}</select><span class="sp"></span>${fmtBar()}<button class="ghost wtb" data-act="wtMenu" aria-haspopup="menu" aria-expanded="false" aria-label="Writing toys" title="Writing toys">${I('spark')}${I('chevd')}</button><button class="ghost ib" data-act="wFocus" aria-label="${ui.focus?'Show side panels':'Focus mode: hide side panels'}">${I(ui.focus?'fit':'focus')}</button></div>
  <div class="wpagewrap"><div class="wpage" id="wed" contenteditable="true" spellcheck="true" data-ch="${esc(c.id)}" role="textbox" aria-multiline="true" aria-label="Chapter text" data-ph="Start writing ${esc(c.title)}…">${cleanHTML(c.html||'')}</div></div>
  <div class="wfoot"><span id="wwc">${(c.words||0).toLocaleString()} words</span><span class="mut" id="wbk">· book ${bookWords(b).toLocaleString()}${b.goal?' of '+b.goal.toLocaleString():''}</span><span class="sp"></span><span id="sprintbox">${sprintPill()}</span></div></div>
  <aside class="wside" id="wside">${sidePanel(c)}</aside></div>`}
@@ -2732,7 +2748,7 @@ function saveChapterNow(){const ed=$('#wed');if(!ed)return;if(!(mountWrite.comp&
 function mountWrite(){const ed=$('#wed');if(!ed)return;markNames(ed);let comp=false;ed.addEventListener('compositionstart',()=>comp=true);ed.addEventListener('compositionend',()=>comp=false);ed.addEventListener('input',()=>{if(FIND.id){clearFind();FIND.id=''}});mountWrite.comp=()=>comp;try{document.execCommand('defaultParagraphSeparator',false,'p')}catch(e){}
  ed.addEventListener('input',()=>{clearTimeout(wSave);const w=$('#wwc');w&&(w.textContent=wc(ed.innerText).toLocaleString()+' words');wSave=setTimeout(()=>{wSave=0;saveChapterNow()},700)});
  ed.addEventListener('paste',e=>{const t=e.clipboardData&&e.clipboardData.getData('text/plain');if(t==null)return;e.preventDefault();document.execCommand('insertText',false,t)});
- ed.addEventListener('blur',()=>flushWrite());
+ ed.addEventListener('blur',()=>flushWrite());wtMount(ed);
  if(ui.wcaret){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const s=getSelection();s.removeAllRanges();s.addRange(r);ui.wcaret=false}}
 document.addEventListener('selectionchange',()=>{const ed=document.getElementById('wed');const s=getSelection();if(ed&&s.rangeCount&&ed.contains(s.anchorNode))wRange=s.getRangeAt(0).cloneRange()});
 document.addEventListener('mousedown',e=>{if(e.target.closest('.fmt'))e.preventDefault()});
@@ -3394,14 +3410,18 @@ function nameWords(){const set=new Set();const add=t=>{t=String(t||'').trim();if
  const w=W();if(w){add(w.name);for(const x of String(w.name||'').split(/\s+/))if(x.length>=3)add(x)}
  return [...set].sort((a,b)=>b.length-a.length)}
 function nameRe(){const ws=nameWords();if(!ws.length)return null;const k=ws.join('|');if(nameRe.k===k)return nameRe.re;nameRe.k=k;nameRe.re=new RegExp('(^|[^\\p{L}\\p{N}])('+ws.map(reEsc).join('|')+')(?=[^\\p{L}\\p{N}]|$)','giu');return nameRe.re}
-function caretOff(ed){const s=getSelection();if(!s.rangeCount||!ed.contains(s.anchorNode))return null;const r=s.getRangeAt(0),pre=document.createRange();pre.selectNodeContents(ed);pre.setEnd(r.endContainer,r.endOffset);return pre.toString().length}
-function setCaretOff(ed,off){if(off==null)return;const tw=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n,acc=0;while((n=tw.nextNode())){if(acc+n.data.length>=off){const r=document.createRange();r.setStart(n,off-acc);r.collapse(true);const s=getSelection();s.removeAllRanges();s.addRange(r);return}acc+=n.data.length}}
-function markNames(ed){ed=ed||$('#wed');if(!ed)return;const re=nameRe();const off=document.activeElement===ed?caretOff(ed):null;
- ed.querySelectorAll('span.wn').forEach(sp=>sp.replaceWith(...sp.childNodes));ed.normalize();if(!re){setCaretOff(ed,off);return}
- const tw=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),nodes=[];let n;while((n=tw.nextNode()))if(n.data.trim())nodes.push(n);
+function wnConsistent(ed,re){const spans=[...ed.querySelectorAll('span.wn')];if(!re)return !spans.length;const L=/[\p{L}\p{N}]/u;
+ for(const sp of spans){const t=sp.textContent;re.lastIndex=0;const m=re.exec(t);if(!m||m[1]!==''||m[2].length!==t.length)return false;const pv=sp.previousSibling,nx=sp.nextSibling;if(pv&&pv.nodeType===3&&pv.data&&L.test(pv.data.slice(-1)))return false;if(nx&&nx.nodeType===3&&nx.data&&L.test(nx.data[0]))return false}
+ const tw=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT);let n;while((n=tw.nextNode())){if(n.parentNode.classList&&n.parentNode.classList.contains('wn'))continue;if(!n.data.trim())continue;re.lastIndex=0;if(re.test(n.data))return false}return true}
+function markNames(ed){ed=ed||$('#wed');if(!ed)return;const re=nameRe();
+ if(wnConsistent(ed,re))return;/* nothing to change: leave the caret and the undo history alone */
+ const sel=getSelection(),mk=[];
+ if(sel.rangeCount&&document.activeElement===ed&&ed.contains(sel.anchorNode)){const r=sel.getRangeAt(0);for(const i of[0,1]){const x=r.cloneRange();x.collapse(i===0);const m=document.createElement('i');m.setAttribute('data-cm',i);x.insertNode(m);mk.push(m)}}
+ ed.querySelectorAll('span.wn').forEach(sp=>sp.replaceWith(...sp.childNodes));ed.normalize();
+ if(re){const tw=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),nodes=[];let n;while((n=tw.nextNode()))if(n.data.trim())nodes.push(n);
  for(const t of nodes){re.lastIndex=0;const s=t.data;let m,last=0,frag=null;while((m=re.exec(s))){const st=m.index+m[1].length,en=st+m[2].length;frag=frag||document.createDocumentFragment();if(st>last)frag.append(s.slice(last,st));const sp=document.createElement('span');sp.className='wn';sp.spellcheck=false;sp.setAttribute('spellcheck','false');sp.textContent=s.slice(st,en);frag.append(sp);last=en;if(re.lastIndex===m.index)re.lastIndex++}
-  if(frag){if(last<s.length)frag.append(s.slice(last));t.replaceWith(frag)}}
- setCaretOff(ed,off)}
+  if(frag){if(last<s.length)frag.append(s.slice(last));t.replaceWith(frag)}}}
+ if(mk.length===2&&mk.every(m=>m.isConnected)){const r=document.createRange();r.setStartAfter(mk[0]);r.setEndBefore(mk[1]);mk.forEach(m=>m.remove());ed.normalize();sel.removeAllRanges();sel.addRange(r)}else mk.forEach(m=>m.remove())}
 /* find a mention in the chapter */
 const FIND={id:'',i:-1};
 function namesFor(e){const ns=[e.name];if(e.kind==='character'){const f=String(e.name).split(/\s+/)[0];if(f.length>=3&&chars().filter(x=>String(x.name).split(/\s+/)[0]===f).length===1)ns.push(f)}return [...new Set(ns)].filter(x=>String(x).length>=3).sort((a,b)=>b.length-a.length)}
@@ -4071,19 +4091,19 @@ function fxLoop(t){const cv=FX.cv,g=cv.getContext('2d'),dpr=cv.width/innerWidth,
   else{g.beginPath();g.arc(p.x,p.y,p.s*(.5+.5*a),0,Math.PI*2);g.fill()}}
  g.globalAlpha=1;g.globalCompositeOperation='source-over';FX.raf=FX.ps.length?requestAnimationFrame(fxLoop):0;if(!FX.raf)g.clearRect(0,0,innerWidth,innerHeight)}
 if(/[?&]dev\b/.test(location.search))window.__owDieResult=n=>dieResult(n);
-function toysSide(){const c=toyCfg();return ` <button data-act="toyDie" class="toyb" aria-pressed="${c.d20}">${I('dice')}<span class="toyl">D20 dice</span><span class="tsw${c.d20?' on':''}" aria-hidden="true"></span></button>
+function toysSide(){const c=toyCfg();return ` <button data-act="oracle">${I('dice')}Roll the dice</button>
  ${c.d20?`<button data-act="toyRoll" class="toysub"><span id="toyLast">${DIE.last?'Last roll: '+DIE.last:'Roll it for me'}</span></button>`:''}
- ${c.d20?`<button data-act="toySound" class="toyb toysub2" aria-pressed="${c.sound!==false}">${I('voice')}<span class="toyl">Dice sounds</span><span class="tsw${c.sound!==false?' on':''}" aria-hidden="true"></span></button>`:''}
- <button data-act="oracle">${I('dice')}Roll the dice</button>
- <button data-act="toyShop">${I('bag')}Shop</button>`}
+ <button data-act="toyShop">${I('bag')}Shop</button>
+ <button data-act="toySet">${I('gear')}Settings</button>`}
 function swatch(k){const s=SKINS[k],[b,i,c2]=skinCols(k),hx=a=>'rgb('+a.map(x=>Math.round(x*255)).join(',')+')';return `<span class="sk sk-${MODEC[s.m||0]}" style="--b:${hx(b)};--i:${hx(i)};--c2:${hx(c2)}"><b>20</b></span>`}
-function shopHtml(){const c=toyCfg(),cur=curSkin(),dev=/[?&]dev\b/.test(location.search),bal=RW().bal;
+function shopHtml(){const tab=ui.shopTab||'dice',c=toyCfg(),cur=curSkin(),dev=/[?&]dev\b/.test(location.search),bal=RW().bal;
  const die=(k,own)=>{const pr=skinPrice(k);return `<div class="skin${cur===k?' on':''}">${swatch(k)}<span class="skn">${esc(SKINS[k].n)}</span>${own?(cur===k?`<span class="mut sm">In use</span>`:`<button class="chip" data-act="skinUse" data-k="${k}">Use</button>`):`<button class="chip buy${bal<pr?' short':''}" data-act="dieBuy" data-k="${k}" aria-label="Buy ${esc(SKINS[k].n)} for ${pr} Embers">${I('ember')}${pr}</button>`+(()=>{const a=ACH.find(x=>x.die===k);return a?`<span class="rwearn sm">or earn: ${esc(a.n)}</span>`:''})()}</div>`};
  const shelves=PACKS.map(([p,n,d])=>{const un=packSkins(p).filter(k=>!owns(k));if(!un.length)return '';const pc=packCost(p),sum=un.reduce((a,k)=>a+skinPrice(k),0);
   return `<div class="pack"><div class="row" style="justify-content:space-between;align-items:center;gap:10px"><div><h3>${esc(n)}</h3><p class="mut sm" style="margin:2px 0 0">${esc(d)}</p></div><span class="row">${dev?`<button class="chip" data-act="packDev" data-p="${p}">Unlock (testing)</button>`:''}${pc?`<button class="pri${bal<pc?' short':''}" data-act="dieBuy" data-p="${p}">${I('ember')}All ${un.length} · ${pc}${pc<sum?` <s class="mut">${sum}</s>`:''}</button>`:''}</span></div><div class="skins">${un.map(k=>die(k,0)).join('')}</div></div>`}).join('');
  return `<div class="wzh"><h2>${I('bag')}Shop</h2><button class="ghost" data-act="closeModal" aria-label="Close">${I('x')}</button></div>
- <p class="mut">Dice to throw around while you think.${rwOn()?` You have <b>${bal}</b> Embers.`:''}</p>
- <h3>Your dice</h3><div class="skins">${Object.keys(SKINS).filter(owns).map(k=>die(k,1)).join('')}</div>${shelves}`}
+ <div class="shoptabs" role="tablist">${[['dice','Dice'],['wt','Writing Toys and Effects']].map(([k,n])=>`<button type="button" role="tab" class="chip${tab===k?' on':''}" aria-selected="${tab===k}" data-act="shopTab" data-t="${k}">${n}</button>`).join('')}</div>
+ <p class="mut">${tab==='wt'?'Little extras that make writing feel good.':'Dice to throw around while you think.'}${rwOn()?` You have <b>${bal}</b> Embers.`:''}</p>
+ ${tab==='wt'?wtShopBody():`<h3>Your dice</h3><div class="skins">${Object.keys(SKINS).filter(owns).map(k=>die(k,1)).join('')}</div>${shelves}`}`}
 function ACT28(){return{
  toyDie:()=>{const on=!toyCfg().d20;toySet({d20:on});dieShow(on);render();if(on)toast('Drag the dice and let go to roll')},
  toyRoll:()=>{sfxCtx();dieThrow()},
@@ -4282,6 +4302,85 @@ function ACT31(){return{ringNext:el=>{const d=get(el.dataset.id);d&&ringGo(d)}}}
 function toyMigrate(){const st=get('settings');const c=st&&st.toys;if(!c||c.mig===2)return;const bought=new Set(((st.rw&&st.rw.log)||[]).map(x=>x.why));const keep=(c.owned||[]).filter(p=>[...bought].some(w=>w==='Unlocked '+((PACKS.find(x=>x[0]===p)||[,''])[1])+' dice'||w==='Bought '+((PACKS.find(x=>x[0]===p)||[,''])[1])+' dice'));
  const dice=new Set(c.dice||[]);for(const a of ACH)if(st.rw&&st.rw.ach&&st.rw.ach[a.k]&&a.die&&!keep.includes(SKINS[a.die].pack))dice.add(a.die);
  st.toys={...c,owned:keep,dice:[...dice],mig:2};if(!owns(st.toys.skin||'classic'))st.toys.skin='classic';put(st)}
+/* ---------- writing toys and effects ---------- */
+const WT=[
+ {k:'type',n:'Typewriter sounds',d:'A satisfying clack for every key, and a bell when you start a new line.',pr:120,ic:'voice',snd:1},
+ {k:'quill',n:'Quill scratch',d:'Soft scratching, like a nib moving across parchment.',pr:100,ic:'edit',snd:1},
+ {k:'ink',n:'Ink blots',d:'Little blots of ink bloom on the page where you type.',pr:150,ic:'write'},
+ {k:'spark',n:'Ember sparks',d:'Tiny sparks drift up from your cursor as you write.',pr:140,ic:'spark'},
+ {k:'candle',n:'Candlelight',d:'A warm, gently flickering glow around the page.',pr:160,ic:'ember'},
+ {k:'rain',n:'Rain on the window',d:'Soft rain in the background while you write.',pr:180,ic:'spin',snd:1}];
+const wtOf=k=>WT.find(x=>x.k===k);
+const wtOwn=k=>(toyCfg().wt||[]).includes(k);
+const wtOn=k=>wtOwn(k)&&!!(toyCfg().wton||{})[k];
+function wtSet(k,on){const c=toyCfg();toySet({wton:{...(c.wton||{}),[k]:on}});wtApply()}
+function wtAud(){try{if(!SFX.ctx){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;SFX.ctx=new A();const n=SFX.ctx.sampleRate*.5,b=SFX.ctx.createBuffer(1,n,SFX.ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;SFX.noise=b}if(SFX.ctx.state==='suspended')SFX.ctx.resume();return SFX.ctx}catch(e){return null}}
+/* sounds */
+function wtClack(kind,k){const c=wtAud();if(!c)return;const t=c.currentTime,r=Math.random();
+ if(kind==='type'){
+  if(k==='Enter'){sfxNoise(c,t,.14,1500,1,.16);sfxTone(c,t+.06,2093,1,.05,'sine');sfxTone(c,t+.06,3136,.6,.02,'sine');sfxNoise(c,t+.2,.25,700,.8,.07)}
+  else if(k===' '){sfxNoise(c,t,.07,900,1.4,.15);sfxTone(c,t,150,.08,.09,'triangle',90)}
+  else if(k==='Backspace'||k==='Delete'){sfxNoise(c,t,.05,1500,1.8,.09)}
+  else{sfxNoise(c,t,.045,2300+r*1900,2.4,.19);sfxTone(c,t,250+r*130,.05,.07,'triangle',130)}}
+ else if(kind==='quill'){
+  if(k==='Enter'){sfxTone(c,t,330,.18,.03,'sine',220);sfxNoise(c,t,.12,5200,.9,.03,'highpass')}
+  else{sfxNoise(c,t,.05+r*.05,4800+r*2600,.8,.045,'highpass');sfxNoise(c,t+.02,.04,2600,1.2,.02)}}}
+function wtKey(e){if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(!(k.length===1||k==='Enter'||k==='Backspace'||k==='Delete'))return;
+ const now=performance.now();if(now-(wtKey.t||0)<22)return;wtKey.t=now;
+ if(wtOn('type'))wtClack('type',k);else if(wtOn('quill'))wtClack('quill',k)}
+/* rain */
+let RAIN=null;
+function wtRain(on){const c=on?wtAud():SFX.ctx;if(on&&!RAIN&&c){if(!wtRain.buf){const n=c.sampleRate*3,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.6+(Math.random()*2-1)*.4;d[i]=l}for(let i=0;i<2000;i++)d[n-1-i]*=i/2000;wtRain.buf=b}
+  const s=c.createBufferSource();s.buffer=wtRain.buf;s.loop=true;const hp=c.createBiquadFilter();hp.type='highpass';hp.frequency.value=700;const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=6500;const g=c.createGain();g.gain.setValueAtTime(.0001,c.currentTime);g.gain.linearRampToValueAtTime(.16,c.currentTime+1.6);s.connect(hp).connect(lp).connect(g).connect(c.destination);s.start();
+  RAIN={s,g,iv:setInterval(()=>{const a=SFX.ctx;if(a&&Math.random()<.7)sfxNoise(a,a.currentTime,.018+Math.random()*.02,3800+Math.random()*3500,3,.012+Math.random()*.02)},210)}}
+ else if(!on&&RAIN){const{s,g,iv}=RAIN;RAIN=null;clearInterval(iv);try{g.gain.cancelScheduledValues(c.currentTime);g.gain.setValueAtTime(g.gain.value,c.currentTime);g.gain.linearRampToValueAtTime(.0001,c.currentTime+.6)}catch(e){}setTimeout(()=>{try{s.stop()}catch(e){}},700)}}
+function wtRainSync(){wtRain(!!(wtOn('rain')&&document.getElementById('wed')&&!document.hidden&&SFX.ctx&&SFX.ctx.state==='running'))}
+setInterval(wtRainSync,1200);
+/* visuals: ink blots and sparks drawn on one overlay */
+const WTV={cv:null,x:null,ps:[],raf:0,d:1,last:0};
+function wtSize(){const cv=WTV.cv;if(!cv)return;WTV.d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*WTV.d;cv.height=innerHeight*WTV.d}
+function wtCanvas(){if(!WTV.cv){const cv=document.createElement('canvas');cv.id='wtfx';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);WTV.cv=cv;WTV.x=cv.getContext('2d');wtSize();addEventListener('resize',wtSize)}return WTV.cv}
+function wtCaret(){const s=getSelection();if(!s.rangeCount)return null;const r=s.getRangeAt(0).cloneRange();r.collapse(false);let rc=r.getClientRects()[0];if(!rc||(!rc.width&&!rc.height)){const n=r.endContainer.nodeType===1?r.endContainer:r.endContainer.parentElement;rc=n&&n.getBoundingClientRect&&n.getBoundingClientRect();if(!rc)return null;return[rc.left+2,rc.top+Math.min(rc.height,28)*.7]}return[rc.left,rc.top+rc.height*.78]}
+function wtSpawn(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ink=wtOn('ink'),sp=wtOn('spark');if(!ink&&!sp)return;const now=performance.now();if(now-WTV.last<35)return;WTV.last=now;const p=wtCaret();if(!p)return;wtCanvas();
+ if(ink&&Math.random()<.6){const col=getComputedStyle($('#wed')||document.body).color;WTV.ps.push({t:'ink',x:p[0]+(Math.random()*3-1),y:p[1]+Math.random()*4,R:2+Math.random()*3.6,age:0,life:1.7+Math.random()*.9,col,j:[Math.random()*2-1,Math.random()*2-1,Math.random()*2-1]});
+  if(Math.random()<.3)for(let i=0;i<2+Math.random()*2;i++)WTV.ps.push({t:'ink',x:p[0]+(Math.random()*16-8),y:p[1]+(Math.random()*10-3),R:.6+Math.random()*1.1,age:0,life:1.3+Math.random(),col,j:[0,0,0]})}
+ if(sp)for(let i=0;i<1+(Math.random()<.5);i++)WTV.ps.push({t:'sp',x:p[0],y:p[1]-4,vx:(Math.random()-.5)*34,vy:-(26+Math.random()*50),R:1.2+Math.random()*1.7,age:0,life:.7+Math.random()*.7,h:28+Math.random()*22});
+ if(!WTV.raf)WTV.raf=requestAnimationFrame(wtDraw)}
+function wtDraw(t){const x=WTV.x,d=WTV.d,cv=WTV.cv;const dt=Math.min(.05,(t-(WTV.t0||t))/1000)||.016;WTV.t0=t;x.clearRect(0,0,cv.width,cv.height);x.save();x.scale(d,d);
+ WTV.ps=WTV.ps.filter(p=>{p.age+=dt;if(p.age>=p.life)return false;const u=p.age/p.life;
+  if(p.t==='ink'){const grow=Math.min(1,p.age/.14),a=(u<.55?1:1-(u-.55)/.45)*.5;x.globalAlpha=a;x.fillStyle=p.col;const R=p.R*(.35+.65*(1-Math.pow(1-grow,3)));x.beginPath();x.arc(p.x,p.y,R,0,6.283);x.fill();if(p.R>2){x.beginPath();x.arc(p.x+p.j[0]*R*.6,p.y+p.j[1]*R*.5,R*.62,0,6.283);x.fill();x.beginPath();x.arc(p.x+p.j[2]*R*.5,p.y-p.j[0]*R*.4,R*.45,0,6.283);x.fill()}}
+  else{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy*=.985;x.globalAlpha=(1-u)*.9;x.fillStyle=`hsl(${p.h} 100% ${58+u*14}%)`;x.shadowColor=`hsl(${p.h} 100% 55%)`;x.shadowBlur=6;x.beginPath();x.arc(p.x,p.y,p.R*(1-u*.5),0,6.283);x.fill();x.shadowBlur=0}
+  return true});
+ x.restore();WTV.raf=WTV.ps.length?requestAnimationFrame(wtDraw):0;if(!WTV.raf)x.clearRect(0,0,cv.width,cv.height)}
+function wtApply(){document.body.classList.toggle('wt-candle',wtOn('candle'));wtRainSync()}
+function wtMount(ed){wtApply();ed.addEventListener('keydown',e=>{wtKey(e);if(wtOn('rain'))wtRainSync()});ed.addEventListener('input',e=>{if(!e.inputType||/^insert(Text|Paragraph|CompositionText)/.test(e.inputType))wtSpawn()})}
+/* demos for the shop */
+function wtDemo(k){const c=wtAud();if(!c)return;if(k==='rain'){wtRain(true);clearTimeout(wtDemo.t);wtDemo.t=setTimeout(()=>{if(!wtOn('rain'))wtRain(false)},2800);return}
+ const keys='Ink and ember'.split('').concat(['Enter']);keys.forEach((ch,i)=>setTimeout(()=>wtClack(k,ch),i*95+(i>5?60:0)))}
+/* menus and settings */
+function wtRows(opts){opts=opts||{};return WT.map(x=>{const own=wtOwn(x.k),on=wtOn(x.k);return own?`<button type="button" class="wtrow" data-act="wtTog" data-k="${x.k}" role="switch" aria-checked="${on}"><span class="wti">${I(x.ic)}</span><span class="wtl">${esc(x.n)}${opts.desc?`<small>${esc(x.d)}</small>`:''}</span><span class="tsw${on?' on':''}" aria-hidden="true"></span></button>`:(opts.locked?`<button type="button" class="wtrow lock" data-act="wtShop"><span class="wti">${I('lock')}</span><span class="wtl">${esc(x.n)}<small>${x.pr} Embers in the Shop</small></span></button>`:'')}).join('')}
+function wtMenuHtml(){const any=WT.some(x=>wtOwn(x.k));return `<div class="wtmh">Writing toys</div>${any?wtRows():`<p class="mut sm" style="padding:6px 10px 8px">Typewriter sounds, ink blots and more live in the Shop.</p>`}<button type="button" class="wtrow more" data-act="wtShop">${I('bag')}<span class="wtl">${any?'Get more in the Shop':'Open the Shop'}</span></button>`}
+function wtMenuClose(){const m=document.getElementById('wtmenu');if(m)m.remove();const b=$('[data-act=wtMenu]');b&&b.setAttribute('aria-expanded','false')}
+function settingsHtml(){const c=toyCfg();return `<div class="wzh"><h2>${I('gear')}Misc and toys settings</h2><button class="ghost" data-act="closeModal" aria-label="Close">${I('x')}</button></div>
+ <h3>Dice</h3><div class="wtlist"><button type="button" class="wtrow" data-act="toyDieM" role="switch" aria-checked="${!!c.d20}"><span class="wti">${I('dice')}</span><span class="wtl">D20 dice<small>A die you can pick up, throw around the screen and roll.</small></span><span class="tsw${c.d20?' on':''}" aria-hidden="true"></span></button>
+ <button type="button" class="wtrow" data-act="toySoundM" role="switch" aria-checked="${c.sound!==false}"><span class="wti">${I('voice')}</span><span class="wtl">Dice sounds<small>Clacks, thuds and the reveal chime.</small></span><span class="tsw${c.sound!==false?' on':''}" aria-hidden="true"></span></button></div>
+ <h3>Writing toys and effects</h3><div class="wtlist">${wtRows({desc:1,locked:1})}</div><p class="mut sm">These show up while you write. You can also flip them from the menu beside the formatting buttons in Write.</p>`}
+function wtShopBody(){return `<div class="wtcards">${WT.map(x=>{const own=wtOwn(x.k),on=wtOn(x.k),short=!own&&RW().bal<x.pr;return `<div class="wtc${own?' own':''}"><span class="wti big">${I(x.ic)}</span><div class="wtl"><b>${esc(x.n)}</b><p class="mut sm" style="margin:2px 0 0">${esc(x.d)}</p></div><span class="wtact">${x.snd?`<button type="button" class="chip" data-act="wtTry" data-k="${x.k}">${I('voice')}Hear it</button>`:''}${own?`<button type="button" class="chip${on?' on':''}" data-act="wtTog" data-k="${x.k}" aria-pressed="${on}">${on?'On':'Off'}</button>`:`<button type="button" class="chip buy${short?' short':''}" data-act="wtBuy" data-k="${x.k}" aria-label="Buy ${esc(x.n)} for ${x.pr} Embers">${I('ember')}${x.pr}</button>`}</span></div>`}).join('')}</div>`}
+function ACT32(){return{
+ wtMenu:el=>{const old=document.getElementById('wtmenu');if(old){wtMenuClose();return}const m=document.createElement('div');m.id='wtmenu';m.className='wtmenu';m.setAttribute('role','menu');m.innerHTML=wtMenuHtml();document.body.appendChild(m);const r=el.getBoundingClientRect();m.style.top=(r.bottom+6)+'px';m.style.right=Math.max(8,innerWidth-r.right)+'px';el.setAttribute('aria-expanded','true')},
+ wtShop:()=>{wtMenuClose();ui.shopTab='wt';openModal(shopHtml,null,'wide')},
+ wtTog:el=>{const k=el.dataset.k;wtSet(k,!wtOn(k));const m=document.getElementById('wtmenu');if(m)m.innerHTML=wtMenuHtml();refreshModal()},
+ wtTry:el=>wtDemo(el.dataset.k),
+ shopTab:el=>{ui.shopTab=el.dataset.t;refreshModal()},
+ toySet:()=>openModal(settingsHtml,null),
+ toyDieM:()=>{ACT.toyDie();refreshModal()},toySoundM:()=>{ACT.toySound();refreshModal()},
+ wtBuy:el=>{const x=wtOf(el.dataset.k);if(!x)return;const r=RW();if(r.bal<x.pr){toast(`You need ${x.pr-r.bal} more Embers`);return}
+  openModal(()=>`<h2>Buy ${esc(x.n)}?</h2><p class="mut">This spends ${x.pr} of your ${r.bal} Embers.</p><div class="row"><button data-act="wtShop">Back</button><button class="pri" data-act="wtBuyGo" data-k="${x.k}">${I('ember')}Spend ${x.pr}</button></div>`)},
+ wtBuyGo:el=>{const x=wtOf(el.dataset.k),st=rwState();if(!x||st.rw.bal<x.pr||wtOwn(x.k))return;st.rw.bal-=x.pr;st.rw.log=[{t:Date.now(),em:-x.pr,why:'Bought '+x.n},...st.rw.log].slice(0,40);put(st);const c=toyCfg();toySet({wt:[...(c.wt||[]),x.k],wton:{...(c.wton||{}),[x.k]:true}});wtApply();ui.shopTab='wt';openModal(shopHtml,null,'wide');render();toast(`${x.n} is yours — it's switched on`)}
+}}
+document.addEventListener('click',e=>{if(!document.getElementById('wtmenu'))return;if(!e.target.closest('#wtmenu,[data-act=wtMenu]'))wtMenuClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wtmenu')){wtMenuClose();e.stopPropagation()}},true);
+
 function ACT22(){return{
  desAdd:()=>{const d=get(ui.id),i=$('#desin');if(!d||!i)return;if(!desAddVal(d,i.value))return toast(i.value.trim()?'Already there':'Type a desire first');render();setTimeout(()=>{const n=$('#desin');n&&n.focus();const p=$('.desp');p&&p.scrollIntoView({block:'nearest'})},20)},
  desIdea:el=>{const d=get(ui.id);if(d&&desAddVal(d,el.dataset.v))render()},
@@ -4295,7 +4394,7 @@ document.addEventListener('dragend',()=>{if(!desDrag)return;desDrag.classList.re
  // keep entries and ideas in one order: store mixed order list
  d.wants=order.filter(o=>o[0]==='wants').map(o=>o[1]);d.desires=order.filter(o=>o[0]==='desires').map(o=>o[1]);d.desOrder=order.map(o=>o[0]+':'+o[1]);put(d);render()});
 function ACT21(){return{gZoom:el=>mountGraph.zoom&&mountGraph.zoom(+el.dataset.z),gFit:()=>mountGraph.fit&&mountGraph.fit()}}
-Object.assign(ACT,ACT2(),ACT3(),ACT4(),ACT5(),ACT6(),ACT7(),ACT8(),ACT9(),ACT10(),ACT11(),ACT12(),ACT13(),ACT14(),ACT15(),ACT16(),ACT17(),ACT18(),ACT19(),ACT20(),ACT21(),ACT22(),ACT23(),ACT24(),ACT25(),ACT26(),ACT27(),ACT28(),ACT29(),ACT30(),ACT31());
+Object.assign(ACT,ACT2(),ACT3(),ACT4(),ACT5(),ACT6(),ACT7(),ACT8(),ACT9(),ACT10(),ACT11(),ACT12(),ACT13(),ACT14(),ACT15(),ACT16(),ACT17(),ACT18(),ACT19(),ACT20(),ACT21(),ACT22(),ACT23(),ACT24(),ACT25(),ACT26(),ACT27(),ACT28(),ACT29(),ACT30(),ACT31(),ACT32());
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='BUTTON'||el.tagName==='g'||el.dataset.act){const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el);try{rwAct(el.dataset.act)}catch(er){}if(el.closest('#ctx'))closeCtx()}}});
 $('#mov').addEventListener('click',e=>{if(e.target.id==='mov')dismissModal()});
 $('#sov').addEventListener('click',e=>{if(e.target.id==='sov')closeSearch()});
