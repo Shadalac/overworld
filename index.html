@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OverWorld</title>
-<meta name="theme-color" content="#111214">
+<meta name="theme-color" content="#eef4f8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="OverWorld">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgdmlld0JveD0iMCAwIDI1NiAyNTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiByeD0iMzAiIGZpbGw9IiMxRTI1M0QiLz4KPHBhdGggZD0iTTE5OC4xNTcgMTQ1LjY4NUMyMTYuNDcgMTQ1LjY4NSAyMzEuMzE1IDE2MC41MjkgMjMxLjMxNiAxNzguODQyQzIzMS4zMTYgMTk3LjE1NCAyMTYuNDcgMjEyIDE5OC4xNTcgMjEyQzE3OS44NDUgMjEyIDE2NSAxOTcuMTU0IDE2NSAxNzguODQyQzE2NSAxNjAuNTI5IDE3OS44NDUgMTQ1LjY4NSAxOTguMTU3IDE0NS42ODVaIiBmaWxsPSIjRTM0QTRBIi8+CjxwYXRoIGQ9Ik0xMTkuMDYxIDc4LjM0NDlDMTE4Ljc2NCA3OC42NDE1IDExOC4zODIgNzguODM3NiAxMTcuOTY4IDc4LjkwNUwxMDkuODkxIDgwLjIxOTdDMTA4LjU0MyA4MC40Mzg5IDEwNy4zNzcgNzkuMjcyMyAxMDcuNTk2IDc3LjkyNDRMMTA4LjkxMSA2OS44NDc5QzEwOC45NzggNjkuNDM0IDEwOS4xNzQgNjkuMDUxNCAxMDkuNDcxIDY4Ljc1NDhMMTM0LjU4OCA0My42MzczTDE0NC4xNzggNTMuMjI3NEwxMTkuMDYxIDc4LjM0NDlaTTE1MS4yODkgNDMuMjg4NkMxNTIuMDcgNDQuMDY5NiAxNTIuMDcgNDUuMzM2IDE1MS4yODkgNDYuMTE3TDE0Ni4zMDkgNTEuMDk2NUwxMzYuNzE5IDQxLjUwNjNMMTQxLjY5OSAzNi41MjY5QzE0Mi40OCAzNS43NDU4IDE0My43NDYgMzUuNzQ1OCAxNDQuNTI3IDM2LjUyNjlMMTUxLjI4OSA0My4yODg2WiIgZmlsbD0iI0Q5RDlEOSIvPgo8cGF0aCBkPSJNOTMuOTQ3MyAzMkMxMDQuODcxIDMyIDExNS4yMTkgMzQuNDY1OSAxMjQuNDY1IDM4Ljg3MDFMMTA5LjkgNTMuNDM0NkMxMDQuODczIDUxLjgxOTMgOTkuNTExNyA1MC45NDczIDkzLjk0NzMgNTAuOTQ3M0M2NS4xNzA0IDUwLjk0NzQgNDEuODQxOCA3NC4yNzU5IDQxLjg0MTggMTAzLjA1M0M0MS44NDE5IDEzMS44MjkgNjUuMTcwNSAxNTUuMTU4IDkzLjk0NzMgMTU1LjE1OEMxMjIuNzI0IDE1NS4xNTggMTQ2LjA1MyAxMzEuODMgMTQ2LjA1MyAxMDMuMDUzQzE0Ni4wNTMgOTIuNTE5NiAxNDIuOTI3IDgyLjcxNjkgMTM3LjU1MyA3NC41MjA1TDE1MS4xNiA2MC45MTMxQzE1OS44NTggNzIuNzAyOSAxNjUgODcuMjc3MiAxNjUgMTAzLjA1M0MxNjUgMTQyLjI5NCAxMzMuMTg4IDE3NC4xMDUgOTMuOTQ3MyAxNzQuMTA1QzU0LjcwNjEgMTc0LjEwNSAyMi44OTQ2IDE0Mi4yOTQgMjIuODk0NSAxMDMuMDUzQzIyLjg5NDUgNjMuODExNSA1NC43MDYxIDMyLjAwMDEgOTMuOTQ3MyAzMloiIGZpbGw9IiNEOUQ5RDkiLz4KPHBhdGggZD0iTTk0LjIyNjYgMTAwLjI1NEw4My41ODk4IDEyNS4xMzdIODAuMTcxOUw2Ni4wODk4IDkyLjcwN0w2Mi45NDUzIDkxLjY5NTNMNjMuMDU0NyA4OC40OTYxSDc5LjA3ODFMNzkuMjQyMiA5MS42OTUzTDc2LjE1MjMgOTIuNzA3TDg1Ljk5NjEgMTE2LjU3OEg4Mi43OTY5TDkxLjQzNzUgOTQuNjc1OEw5NC4yMjY2IDEwMC4yNTRaTTEwMy4zMzIgMTI1LjEzN0w4OS4wODU5IDkyLjcwN0w4NS45NDE0IDkxLjY5NTNMODYuMTA1NSA4OC40OTYxSDEwMi41OTRMMTAyLjc1OCA5MS42OTUzTDk4LjgyMDMgOTIuNzA3TDEwOC43NDYgMTE2LjU3OEgxMDYuMDk0TDExNS4xMTcgOTIuNzA3TDExMC44MjQgOTEuNjk1M0wxMTEuMDQzIDg4LjQ5NjFIMTIzLjk0OUwxMjQuMTEzIDkxLjY5NTNMMTIwLjgzMiA5Mi43MDdMMTA2LjcyMyAxMjUuMTM3SDEwMy4zMzJaIiBmaWxsPSIjRDlEOUQ5Ii8+Cjwvc3ZnPg==">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link id="gf-base" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--panel:light-dark(#f3f4f6,#1a1b1f);--panel2:light-dark(#e7e9ee,#25262c);--ink:light-dark(#16171a,#ecebe4);--muted:light-dark(#5d6068,#9d9c96);--line:light-dark(#d9dce2,#2f3036);--acc:light-dark(#1d2bd8,#8d9bff);--on:light-dark(#ffffff,#0b0c10);--good:#2f9e6b;--evil:#d0453a;--hf:'Cinzel','Trajan Pro',Georgia,serif;--bf:'Inter',system-ui,sans-serif;--fs:16px}
+:root{color-scheme:light;--bg:#eef4f8;--panel:#e1ebf2;--panel2:#d2e0ea;--ink:#10202b;--muted:#4b6273;--line:#bfd1de;--acc:#e84555;--on:#ffffff;--good:#2f9e6b;--evil:#d0453a;--hf:'Cinzel','Trajan Pro',Georgia,serif;--bf:'Inter',system-ui,sans-serif;--fs:16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:var(--fs)/1.5 var(--bf);overflow-x:clip}
@@ -733,6 +733,26 @@ button.lchip{opacity:.55}button.lchip.on{opacity:1;background:color-mix(in srgb,
 .tedit{padding:0;min-height:0;font:inherit}.tbar{cursor:help}
 #tip{white-space:pre-line}
 .tscale span{transition:color .15s}.tscale span.on{color:var(--acc);font-weight:700}.trs{gap:12px}
+
+.lcard{background:none!important;border:0!important;overflow:visible!important;perspective:1600px;cursor:pointer;outline:none}
+.lcard .lin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.3,1.25,.45,1)}
+.lcard.flipped .lin{transform:rotateY(180deg)}
+.lfront,.lback{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid transparent;transition:border-color .15s,box-shadow .3s}
+.lfront{background:linear-gradient(165deg,hsl(var(--h) 40% 38%),hsl(calc(var(--h) + 40) 40% 13%))}
+.lback{transform:rotateY(180deg);background:var(--panel);border-color:var(--line);cursor:default}
+.lcard:hover .lfront,.lcard:focus-visible .lfront,.lcard.flipped .lback{border-color:var(--acc)}.lcard.flipped .lback{box-shadow:0 18px 40px #0005}
+.lcard.flipped{transform:none!important;z-index:2}
+.lflipic{position:absolute;right:10px;bottom:12px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff;opacity:0;transition:opacity .2s}.lflipic .ic{width:16px;height:16px}.lcard:hover .lflipic{opacity:1}
+.lbbg{position:absolute;inset:-20px;background-size:cover;background-position:center top;filter:blur(18px) saturate(1.2);opacity:.28;transform:scaleX(-1)}
+.lbin{position:relative;height:100%;overflow:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.lbhead{display:flex;gap:12px;align-items:center}.lbhead .av{width:56px;height:56px;flex:none}.lback .av img{position:static;inset:auto}.lbhead h3{font-size:22px;margin:0;line-height:1.15}.lbhead span{font-size:13px;color:var(--muted)}
+.lbtags{display:flex;flex-wrap:wrap;gap:5px}.lbtags .chip{font-size:12px;min-height:26px;padding:2px 9px;gap:5px}.lbtags .chip .bic{width:12px;height:12px;color:#c9a227}.lbtags .chip i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.lbsum{font-size:14px;line-height:1.5;margin:0}
+.lbtr{display:grid;gap:5px}.lbt{display:grid;grid-template-columns:6.5em 1fr;gap:8px;align-items:center;font-size:12px}.lbt i{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden}.lbt b{display:block;height:100%;background:var(--acc);border-radius:3px}
+.lbsec{display:grid;gap:5px}.lbsec small{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.lbcta{margin-top:auto;display:grid;gap:6px;padding-top:6px}.lbcta button{justify-content:center}
+@media(prefers-reduced-motion:reduce){.lcard .lin{transition:none}}
+.instg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:10px 0}.instg .panel{display:grid;gap:8px;align-content:start}
 </style>
 
 <div id="toast" role="status"></div>
@@ -827,6 +847,7 @@ function acell(a){a=a||{};const c=(a.lc??0)<-33?0:(a.lc??0)>33?2:1,r=(a.ge??0)>3
 function alabel(a){const[c,r]=acell(a);return c===1&&r===1?'True neutral':COLS[c]+' '+ROWS[r]}
 
 const THEMES={
+ overworld:{n:'OverWorld Default',s:'light',v:{bg:'#eef4f8',panel:'#e1ebf2',panel2:'#d2e0ea',ink:'#10202b',muted:'#4b6273',line:'#bfd1de',acc:'#e84555',on:'#ffffff'}},
  auto:{n:'Auto (light / dark)',s:'',v:{bg:'light-dark(#ffffff,#111214)',panel:'light-dark(#f3f4f6,#1a1b1f)',panel2:'light-dark(#e7e9ee,#25262c)',ink:'light-dark(#16171a,#ecebe4)',muted:'light-dark(#5d6068,#9d9c96)',line:'light-dark(#d9dce2,#2f3036)',acc:'light-dark(#1d2bd8,#8d9bff)',on:'light-dark(#ffffff,#0b0c10)'},sw:['#ffffff','#f3f4f6','#1d2bd8']},
  obsidian:{n:'Obsidian',s:'dark',v:{bg:'#101114',panel:'#18191d',panel2:'#24252b',ink:'#ecebe4',muted:'#9d9c96',line:'#2e2f35',acc:'#e5484d',on:'#ffffff'}},
  snow:{n:'Snowfield',s:'light',v:{bg:'#ffffff',panel:'#f4f5f8',panel2:'#e7e9ef',ink:'#14161b',muted:'#5c6170',line:'#d8dce4',acc:'#1d2bd8',on:'#ffffff'}},
@@ -849,7 +870,7 @@ const docs=t=>[...S.docs.values()].filter(d=>d.type===t);
 const W=()=>get(ui.world);
 const inW=(t,k,w=ui.world)=>docs(t).filter(d=>d.world===w&&(!k||d.kind===k));
 const chars=()=>inW('entry','character').sort(byName);
-function settings(){return get('settings')||{id:'settings',type:'settings',look:{theme:'auto',head:'Cinzel',body:'Inter',size:16,accent:''},fonts:[],saved:[]}}
+function settings(){return get('settings')||{id:'settings',type:'settings',look:{theme:'overworld',head:'Cinzel',body:'Inter',size:16,accent:''},fonts:[],saved:[]}}
 
 function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open('overworld',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
 function idbDo(mode,fn){return new Promise((res,rej)=>{try{const tx=S.idb.transaction('kv',mode),req=fn(tx.objectStore('kv'));tx.oncomplete=()=>res(req&&req.result);tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)}catch(e){rej(e)}})}
@@ -877,13 +898,13 @@ const FTYPES=[{description:'OverWorld project',accept:{'application/json':['.jso
 function payload(list){return JSON.stringify({app:'overworld',version:2,saved:new Date().toISOString(),docs:list})}
 function fname(n){return (String(n||'OverWorld').replace(/[^\w\- ]+/g,'').trim()||'OverWorld')+'.overworld.json'}
 async function writeOut(name,data,handle){
- if(window.showSaveFilePicker&&!isIOS){try{const h=handle||await window.showSaveFilePicker({suggestedName:name,types:FTYPES});const w=await h.createWritable();await w.write(data);await w.close();return{name:h.name,handle:h}}catch(e){if(e&&e.name==='AbortError')return null;console.warn(e);if(handle)return writeOut(name,data,null)}}
+ if(window.showSaveFilePicker&&!isIOS){try{if(handle&&handle.queryPermission){let pm=await handle.queryPermission({mode:'readwrite'});if(pm!=='granted'&&!writeOut.quiet)pm=await handle.requestPermission({mode:'readwrite'});if(pm!=='granted'){if(writeOut.quiet)return null;handle=null}}const h=handle||await window.showSaveFilePicker({suggestedName:name,types:FTYPES});const w=await h.createWritable();await w.write(data);await w.close();return{name:h.name,handle:h}}catch(e){if(e&&e.name==='AbortError')return null;console.warn(e);if(handle)return writeOut(name,data,null)}}
  const blob=new Blob([data],{type:'application/json'});
  if(isIOS&&navigator.canShare){const f=new File([blob],name,{type:'application/json'});if(navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return{name}}catch(e){if(e&&e.name==='AbortError')return null}}}
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000);return{name}}
 async function saveProject(as){const ws=docs('world');if(!ws.length)return toast('Nothing to save yet');
  const r=await writeOut(S.fileName&&!as?S.fileName:fname(ws.length===1?ws[0].name:'My OverWorld'),payload([...S.docs.values()]),as?null:S.handle);if(!r)return;
- if(r.handle)S.handle=r.handle;S.fileName=r.name;S.fileAt=Date.now();if(S.sample){S.sample=false;S.editedAt=S.fileAt}saveLocal(true);sync();toast((isIOS?'Ready to save ':'Saved ')+r.name)}
+ if(r.handle){S.handle=r.handle;keepHandle()}S.fileName=r.name;S.fileAt=Date.now();if(S.sample){S.sample=false;S.editedAt=S.fileAt}saveLocal(true);sync();if(!writeOut.quiet)toast((isIOS?'Ready to save ':'Saved ')+r.name)}
 async function exportWorld(){const w=W();const r=await writeOut(fname(w.name),payload([w,...worldDocs(w.id)]),null);r&&toast('Exported '+r.name)}
 async function openProject(fileArg){let file=fileArg||null,h=null;
  if(!file&&window.showOpenFilePicker&&!isIOS){try{[h]=await window.showOpenFilePicker({types:FTYPES});file=await h.getFile()}catch(e){if(e&&e.name==='AbortError')return;h=null}}
@@ -900,7 +921,7 @@ async function openProject(fileArg){let file=fileArg||null,h=null;
 function applyOpen(mode){const o=S.pendingOpen;S.pendingOpen=null;if(!o)return;if(!$('#mov').hidden)closeModal();
  if(mode==='replace'||S.sample){S.docs=new Map();S.sample=false;mode='replace'}
  for(const d of o.list){const l=get(d.id);if(!l||(d.updated||0)>=(l.updated||0))S.docs.set(d.id,d)}
- if(mode==='replace'){S.fileName=o.file.name;S.handle=o.h||null;S.fileAt=Date.now();S.editedAt=S.fileAt}else S.editedAt=Date.now();
+ if(mode==='replace'){S.fileName=o.file.name;S.handle=o.h||null;keepHandle();S.fileAt=Date.now();S.editedAt=S.fileAt}else S.editedAt=Date.now();
  const ws=o.list.filter(d=>d.type==='world');ui.world=ws.length===1?ws[0].id:null;saveLocal(true);applyLook();go(ui.world?'overview':'home');sync();toast('Opened '+o.file.name)}
 function syncHelp(){openModal(()=>`<div class="wzh"><h2>Use OverWorld on other devices</h2><button class="ghost" data-act="closeModal" aria-label="Close">${I('x')}</button></div>
  <p>OverWorld keeps your work in this browser as you type. To carry it between devices, save a project file into Google Drive and open it on the other device.</p>
@@ -1732,7 +1753,7 @@ V.workshop=()=>{const w=W();if(!ui.prompt)ui.prompt=makePrompt(ui.pcat);
  <h2 style="margin:30px 0 12px">Writing tips</h2><div class="tips">${TIPS.map(([h,l],i)=>`<details${i===0?' open':''}><summary>${esc(h)}</summary><ul>${l.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}</div>`};
 
 /* ---------- glue ---------- */
-const FILEBTNS=`<hr><button data-act="save">${I('save')}Save to file</button><button data-act="openFile">${I('folder')}Open file</button><button data-act="importFiles">${I('import')}Import files</button><button data-act="syncHelp">${I('help')}Use on other devices</button>`;
+const FILEBTNS=`<hr><button data-act="save">${I('save')}Save to file</button><button data-act="openFile">${I('folder')}Open file</button><button data-act="importFiles">${I('import')}Import files</button><button data-act="syncHelp">${I('help')}Use on other devices</button><button data-act="installApp" id="installBtn"${(matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)?' hidden':''}>${I('save')}Install app</button>`;
 const DEEP=[['appearance','Appearance','appearance'],['mark','Distinguishing mark','mark'],['voice','How they speak','voice'],['want','Want — the goal they chase','want'],['need','Need — what they truly require','need'],['wound','Wound — the hurt that shaped them','wound'],['fear','Fear','fear'],['flaw','Flaw','flaw'],['secret','Secret','secret']];
 function deepPanel(d){return `<div class="panel"><h3>${I('workshop')}Inner life, look and voice</h3><div class="deep">${DEEP.map(([k,l,g])=>`<div class="f"><label class="f">${l}<textarea data-f="fields.${k}" rows="2">${esc((d.fields||{})[k]||'')}</textarea></label><span class="row"><button type="button" class="chip" data-act="sheetIdea" data-k="${k}" data-g="${g}">${I('spark')}Inspire me</button></span></div>`).join('')}</div></div>`}
 function updArc(s,el){const a=$('#arcsvg');if(a)a.innerHTML=arcSvg(s);const bs=beatsOf(s);const c=$('#bcount');c&&(c.textContent=bs.filter(b=>b.text).length+' of '+bs.length+' beats written');const card=el.closest('.beat');card&&card.querySelector('.bnum').classList.toggle('on',!!el.value)}
@@ -2304,8 +2325,8 @@ function charList(){let ch=chars().filter(d=>matchQ(d,ui.cq));
  if(ui.csort==='faction')ch.sort((a,b)=>String((get(a.fields.faction)||{}).name||'~').localeCompare(String((get(b.fields.faction)||{}).name||'~')));
  return ch}
 function lineupHtml(list){if(!list.length)return `<p class="mut">No characters${ui.cq?' match that':''} yet.</p>`;
- return `<div class="lwrap"><button class="lnav" data-act="lineStep" data-d="-1" aria-label="Scroll left">${I('back')}</button><div class="lineup" id="lineup" tabindex="0" aria-label="Character lineup. Each card shows the character’s full-body image, or their portrait if they don’t have one.">${list.map(c=>{const u=safe(c.img2)||safe(c.img),f=c.fields||{},ms=mediaOf(c),nm=ms.filter(m=>m.type==='model').length;
-  return `<button class="lcard" data-act="galPick" data-id="${esc(c.id)}" data-cid="${esc(c.id)}" data-drop="${esc(c.id)}" style="--h:${hue(c.id)}" data-tip="Open ${esc(c.name)} in the gallery · right-click for more">${u?`<img src="${esc(u)}" alt="" loading="lazy" draggable="false"${frAttr(safe(c.img2)?c.img2F:c.imgF,'tall')}>${safe(c.img2)&&safe(c.imgB2)?`<img class="alt" src="${esc(safe(c.imgB2))}" alt="" loading="lazy" draggable="false"${frAttr(c.imgB2F,'tall')}>`:''}`:`<span class="lini">${esc(initials(c.name))}</span>`}<div class="lov"><b>${esc(c.name)}</b>${f.epithet||f.role?`<span>${esc(f.epithet||f.role)}</span>`:''}<span class="lal">${alabel(c.align)}</span></div>${nm?'<i class="l3">3D</i>':''}${ms.length>1?`<i class="lct">${ms.length}</i>`:''}</button>`}).join('')}</div><button class="lnav nx" data-act="lineStep" data-d="1" aria-label="Scroll right">${I('back')}</button></div>
+ return `<div class="lwrap"><button class="lnav" data-act="lineStep" data-d="-1" aria-label="Scroll left">${I('back')}</button><div class="lineup" id="lineup" tabindex="0" aria-label="Character lineup. Each card shows the character’s full-body image; select a card to flip it over for a summary.">${list.map(c=>{const u=safe(c.img2)||safe(c.img),f=c.fields||{},ms=mediaOf(c),nm=ms.filter(m=>m.type==='model').length;
+  return `<div class="lcard${ui.lflip===c.id?' flipped':''}" role="button" tabindex="0" aria-pressed="${ui.lflip===c.id}" aria-label="${esc(c.name)} — flip the card" data-act="lFlip" data-id="${esc(c.id)}" data-cid="${esc(c.id)}" data-drop="${esc(c.id)}" style="--h:${hue(c.id)}"><div class="lin"><div class="lfront">${u?`<img src="${esc(u)}" alt="" loading="lazy" draggable="false"${frAttr(safe(c.img2)?c.img2F:c.imgF,'tall')}>${safe(c.img2)&&safe(c.imgB2)?`<img class="alt" src="${esc(safe(c.imgB2))}" alt="" loading="lazy" draggable="false"${frAttr(c.imgB2F,'tall')}>`:''}`:`<span class="lini">${esc(initials(c.name))}</span>`}<div class="lov"><b>${esc(c.name)}</b>${f.epithet||f.role?`<span>${esc(f.epithet||f.role)}</span>`:''}<span class="lal">${alabel(c.align)}</span></div>${nm?'<i class="l3">3D</i>':''}${ms.length>1?`<i class="lct">${ms.length}</i>`:''}<i class="lflipic" aria-hidden="true">${I('spin')}</i></div>${cardBack(c)}</div></div>`}).join('')}</div><button class="lnav nx" data-act="lineStep" data-d="1" aria-label="Scroll right">${I('back')}</button></div>
 `}
 function galleryHtml(list){if(!list.length)return `<p class="mut">No characters${ui.cq?' match that':''} yet.</p>`;let c=get(ui.galChar);if(!c||!list.includes(c))c=list[0];if(ui.galChar!==c.id)ui.galIdx=bodyIdx(c);ui.galChar=c.id;const ms=mediaOf(c);const i=Math.max(0,Math.min(ui.galIdx||0,ms.length-1));ui.galIdx=i;const f=c.fields||{};
  const P=mediaStage(c,i,'g',1),sub=[f.epithet,f.role,alabel(c.align)].filter(Boolean).join(' · ');
@@ -2319,7 +2340,7 @@ function galleryHtml(list){if(!list.length)return `<p class="mut">No characters$
 function charBody(){const m=ui.cview||'grid',list=charList();if(m==='lineup')return ui.lstyle==='group'?lineupGroupHtml(list):lineupHtml(list);if(m==='gallery')return galleryHtml(list);if(m==='scale')return scaleHtml(list);return `<div class="cards ccards" id="cgrid" style="--cw:${ui.csize||210}px">${list.length?list.map(card).join(''):`<p class="mut">No characters${ui.cq?' match that':''} yet.</p>`}</div>`}
 function mountChars(){const m=ui.cview||'grid';if(m==='lineup'&&ui.lstyle==='group'){wirePick($('#lineup'),'.lfig');wireOverlap($('#lineup'),'.lfig',()=>ui.lov??.35)}if(m==='scale'){wirePick($('#scale .scrow'),'.scf');wireOverlap($('#scale .scrow'),'.scf',()=>ui.sov||0);const lg=$('.sclegend');lg&&lg.addEventListener('pointerover',e=>{const b=e.target.closest('[data-cid]');$$('#scale .scf.hov').forEach(x=>x.classList.remove('hov'));if(b){const f=$(`#scale .scf[data-cid="${CSS.escape(b.dataset.cid)}"]`);f&&f.classList.add('hov')}})}if(m==='gallery'){const c=get(ui.galChar);c&&mountViewer('g',c,ui.galIdx||0);const s=$('#glist .gsc.on');s&&s.scrollIntoView({block:'nearest'})}
  if(m==='lineup'){const l=$('#lineup');if(l){l.scrollLeft=ui.lineScroll||0;l.addEventListener('scroll',()=>{ui.lineScroll=l.scrollLeft});l.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ACT.lineStep({dataset:{d:e.key==='ArrowRight'?1:-1}})}})}}}
-const VIEWMODES=[['grid','Cards','alignment'],['lineup','Lineup','characters'],['gallery','Gallery','img'],['scale','Scale','ruler']];
+const VIEWMODES=[['grid','Grid','alignment'],['lineup','Lineup','characters'],['gallery','Gallery','img'],['scale','Scale','ruler']];
 try{ui.cview=localStorage.getItem('overworld.cview')||'grid';ui.csize=+localStorage.getItem('overworld.csize')||210;ui.lstyle=localStorage.getItem('overworld.lstyle')||'cards';const lv=localStorage.getItem('overworld.lov');if(lv!=null)ui.lov=+lv}catch(e){}
 V.characters=()=>({h:`<div class="vhead"><div><h1>Characters</h1><p class="mut">${chars().length} people in ${esc(W().name)}</p></div><div class="row"><button data-act="wiz" data-w="quick">${I('plus')}Quick character</button><button class="pri" data-act="wiz" data-w="character">${I('spark')}Character wizard</button></div></div>
  <div class="toolbar"><div class="seg" role="group" aria-label="View">${VIEWMODES.map(([k,l,ic])=>`<button class="${(ui.cview||'grid')===k?'on':''}" data-act="cView" data-k="${k}" aria-pressed="${(ui.cview||'grid')===k}">${I(ic)}${l}</button>`).join('')}</div><input type="search" id="cq" placeholder="Filter by name, role, tag…" value="${esc(ui.cq)}"><select id="csort" aria-label="Sort">${[['name','Sort by name'],['born','Sort by birth year'],['align','Sort by alignment'],['faction','Sort by faction']].map(([v,l])=>`<option value="${v}"${ui.csort===v?' selected':''}>${l}</option>`).join('')}</select>${(ui.cview||'grid')==='grid'?`<label class="row csz" data-tip="Card size">${I('zout')}<input type="range" id="csize" min="140" max="420" step="10" value="${ui.csize||210}" aria-label="Card size">${I('zin')}</label>`:''}${(ui.cview||'grid')==='lineup'?`<div class="seg" role="group" aria-label="Lineup style">${[['cards','Cards'],['group','Group']].map(([k,l])=>`<button class="${(ui.lstyle||'cards')===k?'on':''}" data-act="lStyle" data-k="${k}" aria-pressed="${(ui.lstyle||'cards')===k}">${l}</button>`).join('')}</div>${ui.lstyle==='group'?`<label class="row csz" data-tip="How much the figures overlap">Spread<input type="range" id="lov" min="0" max="0.7" step="0.01" value="${ui.lov??.35}" aria-label="Overlap">Overlap</label>`:''}`:''}</div>
@@ -2826,7 +2847,7 @@ const TPLIDEAS={character:['Eye colour','Hair','Height','Voice','Habits','Theme 
 /* ---------- custom themes ---------- */
 const TKEYS=[['bg','Background'],['panel','Panels'],['panel2','Raised panels'],['ink','Text'],['muted','Secondary text'],['line','Lines and borders'],['acc','Accent'],['on','Text on accent']];
 const userThemes=()=>settings().themes||[];
-function getTheme(k){return THEMES[k]||userThemes().find(t=>t.id===k)||THEMES.auto}
+function getTheme(k){return THEMES[k]||userThemes().find(t=>t.id===k)||THEMES.overworld}
 function resolveLD(v,dark){const m=String(v).match(/^light-dark\(\s*([^,]+),\s*([^)]+)\)$/);return m?(dark?m[2]:m[1]).trim():v}
 const isDarkNow=()=>matchMedia('(prefers-color-scheme: dark)').matches;
 function themeCopy(k){const t=getTheme(k);const dark=t.s==='dark'||(!t.s&&isDarkNow());const v={};for(const[key]of TKEYS)v[key]=resolveLD(t.v[key],dark);const L=look();if(L.accent&&/^#[0-9a-f]{6}$/i.test(L.accent))v.acc=L.accent;
@@ -3363,6 +3384,44 @@ function ACT23(){return{
  traitSave:el=>{const w=W(),t=el.dataset.t;w.traitInfo={...(w.traitInfo||{}),[t]:{d:$('#tid').value.trim(),lo:$('#tilo').value.trim(),hi:$('#tihi').value.trim()}};put(w);closeModal();render()},
  traitReset:el=>{const w=W();if(w.traitInfo){delete w.traitInfo[el.dataset.t];put(w)}closeModal();render()}
 }}
+
+/* ---------- lineup card backs ---------- */
+function cardBack(c){const f=c.fields||{},u=safe(c.img2)||safe(c.img),tr=(W().traits||[]).map(t=>[t,num((c.traits||{})[t])?c.traits[t]:50]);const ds=desiresOf(c).slice(0,4),rels=relsOf(c.id);
+ const facts=[[f.species,''],[f.race,''],[f.age,'Age '],[f.height,'']].filter(x=>x[0]).map(([v,p])=>`<span class="chip">${esc(p+v)}</span>`).join('');
+ return `<div class="lback">${u?`<div class="lbbg" style="background-image:url('${u.replace(/'/g,'%27')}')"></div>`:''}<div class="lbin">
+ <div class="lbhead">${av(c)}<div style="min-width:0"><h3>${esc(c.name)}</h3><span>${esc([f.epithet,f.role].filter(Boolean).join(' · '))}</span></div></div>
+ <div class="lbtags"><span class="chip">${alabel(c.align)}</span>${facts}</div>
+ ${c.summary?`<p class="lbsum">${esc(c.summary)}</p>`:''}
+ ${tr.length?`<div class="lbtr">${tr.slice(0,6).map(([t,v])=>`<div class="lbt" title="${esc(ttip(t))}"><span>${esc(t)}</span><i><b style="width:${v}%"></b></i></div>`).join('')}</div>`:''}
+ ${ds.length?`<div class="lbsec"><small>Wants</small><div class="lbtags">${ds.map(x=>`<span class="chip">${BIc('star')}${esc(x.e?x.e.name:x.v)}</span>`).join('')}</div></div>`:''}
+ ${rels.length?`<div class="lbsec"><small>${rels.length} relationship${rels.length===1?'':'s'}</small><div class="lbtags">${rels.slice(0,4).map(r=>{const o=get(r.a===c.id?r.b:r.a);return o?`<span class="chip" style="--c:${(RELS[r.kind]||RELS.other)[1]}"><i></i>${esc(o.name)}</span>`:''}).join('')}</div></div>`:''}
+ <div class="lbcta"><button class="pri" data-act="open" data-id="${esc(c.id)}">${I('open')}Open character sheet</button><button class="ghost" data-act="galPick" data-id="${esc(c.id)}">${I('img')}Gallery</button></div></div></div>`}
+function ACT24(){return{lFlip:el=>{const id=el.dataset.id;const was=ui.lflip===id;ui.lflip=was?'':id;$$('#lineup .lcard.flipped').forEach(x=>{if(x!==el){x.classList.remove('flipped');x.setAttribute('aria-pressed','false')}});el.classList.toggle('flipped',!was);el.setAttribute('aria-pressed',String(!was))}}}
+document.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.lcard');if(!c||e.target!==c)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});
+
+/* ---------- remember the project file, save to it automatically, install as an app ---------- */
+async function keepHandle(){if(!S.idb)return;try{await idbDo('readwrite',st=>st.put(S.handle?{h:S.handle,name:S.fileName}:null,'fh'))}catch(e){}}
+async function loadHandle(){if(!S.idb)return;try{const v=await idbDo('readonly',st=>st.get('fh'));if(v&&v.h&&v.h.createWritable){S.handle=v.h;if(!S.fileName)S.fileName=v.name||v.h.name}}catch(e){}}
+const autoOn=()=>{const st=get('settings');return !!(st&&st.autoFile)};
+let autoBusy=false;
+setInterval(async()=>{if(autoBusy||!autoOn()||!S.handle||S.sample||!(S.editedAt>S.fileAt)||document.hidden)return;if(Date.now()-S.editedAt<4000)return;autoBusy=true;try{const pm=S.handle.queryPermission?await S.handle.queryPermission({mode:'readwrite'}):'granted';if(pm==='granted'){writeOut.quiet=true;try{await saveProject(false)}finally{writeOut.quiet=false}}}catch(e){}autoBusy=false},5000);
+let INSTALL=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();INSTALL=e;const b=$('#installBtn');b&&(b.hidden=false)});
+addEventListener('appinstalled',()=>{INSTALL=null;const b=$('#installBtn');b&&(b.hidden=true);toast('OverWorld is installed — find it in your apps')});
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installHtml(){const https=location.protocol==='https:',url=https?location.origin+location.pathname:'https://shadalac.github.io/overworld/';const canAuto=!!(window.showSaveFilePicker&&!isIOS);
+ return `<div class="wzh"><h2>Install OverWorld</h2><button class="ghost" data-act="closeModal" aria-label="Close">${I('x')}</button></div>
+ ${isStandalone()?`<p class="bigp">You’re already using the installed app.</p>`:!https?`<p>Installing needs the web address, not the file on your computer. Open this link, then come back to this button:</p><p><a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></p>`:''}
+ <div class="instg"><div class="panel"><h3>${I('save')}Windows, Mac, Chromebook</h3><p class="sm">In <b>Chrome</b> or <b>Edge</b>: ${INSTALL?`click <b>Install now</b> below, or `:''}click the install icon at the right end of the address bar (a screen with a down arrow), or open the ⋮ menu → <b>Cast, save and share → Install page as app</b>. OverWorld then opens in its own window and appears in your Start menu, Launchpad or app list.</p>${INSTALL?`<button class="pri" data-act="installNow">${I('save')}Install now</button>`:''}</div>
+ <div class="panel"><h3>${I('img')}iPad and iPhone</h3><p class="sm">In <b>Safari</b>: tap the <b>Share</b> button, then <b>Add to Home Screen</b>, then <b>Add</b>. It opens full-screen from your Home Screen and works offline.</p></div>
+ <div class="panel"><h3>${I('save')}Android</h3><p class="sm">In <b>Chrome</b>: open the ⋮ menu → <b>Add to Home screen</b> (or <b>Install app</b>).</p></div></div>
+ <div class="panel"><h3>Your project file</h3>${canAuto?`<p class="sm">${S.handle?`OverWorld remembers <b>${esc(S.fileName||S.handle.name)}</b> and saves straight back to it — even after you restart. Your browser may ask once per session to allow it.`:`Use <b>Save to file</b> once and pick a folder (Google Drive’s folder works). OverWorld remembers that file and saves back to it from then on.`}</p>
+ <label class="row" style="gap:10px;margin-top:8px"><input type="checkbox" data-autofile${autoOn()?' checked':''}> <span><b>Save to my file automatically</b><br><span class="mut sm">A few seconds after you stop typing, your file is updated too. Your work is always kept inside the app either way.</span></span></label>`
+ :`<p class="sm">On iPad and iPhone, your work is saved inside the app automatically. Use <b>Save to file</b> → <b>Save to Files</b> → Google Drive to keep a copy you can open on other devices. Safari doesn’t let web apps write to a chosen file on their own, so this step stays manual.</p>`}</div>`}
+function ACT25(){return{
+ installApp:()=>openModal(installHtml,null,'wide'),
+ installNow:async()=>{if(!INSTALL)return;INSTALL.prompt();const r=await INSTALL.userChoice;INSTALL=null;closeModal();if(r&&r.outcome==='accepted')toast('Installing…')}
+}}
+document.addEventListener('change',e=>{if(!e.target.matches||!e.target.matches('[data-autofile]'))return;let st=get('settings');if(!st){st=settings();S.docs.set('settings',st)}st.autoFile=e.target.checked;put(st);toast(e.target.checked?(S.handle?'Your file will be kept up to date automatically':'Now use Save to file once to choose where'):'Automatic file saving is off')});
 function ACT22(){return{
  desAdd:()=>{const d=get(ui.id),i=$('#desin');if(!d||!i)return;if(!desAddVal(d,i.value))return toast(i.value.trim()?'Already there':'Type a desire first');render();setTimeout(()=>{const n=$('#desin');n&&n.focus();const p=$('.desp');p&&p.scrollIntoView({block:'nearest'})},20)},
  desIdea:el=>{const d=get(ui.id);if(d&&desAddVal(d,el.dataset.v))render()},
@@ -3376,7 +3435,7 @@ document.addEventListener('dragend',()=>{if(!desDrag)return;desDrag.classList.re
  // keep entries and ideas in one order: store mixed order list
  d.wants=order.filter(o=>o[0]==='wants').map(o=>o[1]);d.desires=order.filter(o=>o[0]==='desires').map(o=>o[1]);d.desOrder=order.map(o=>o[0]+':'+o[1]);put(d);render()});
 function ACT21(){return{gZoom:el=>mountGraph.zoom&&mountGraph.zoom(+el.dataset.z),gFit:()=>mountGraph.fit&&mountGraph.fit()}}
-Object.assign(ACT,ACT2(),ACT3(),ACT4(),ACT5(),ACT6(),ACT7(),ACT8(),ACT9(),ACT10(),ACT11(),ACT12(),ACT13(),ACT14(),ACT15(),ACT16(),ACT17(),ACT18(),ACT19(),ACT20(),ACT21(),ACT22(),ACT23());
+Object.assign(ACT,ACT2(),ACT3(),ACT4(),ACT5(),ACT6(),ACT7(),ACT8(),ACT9(),ACT10(),ACT11(),ACT12(),ACT13(),ACT14(),ACT15(),ACT16(),ACT17(),ACT18(),ACT19(),ACT20(),ACT21(),ACT22(),ACT23(),ACT24(),ACT25());
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;if(el.tagName==='BUTTON'||el.tagName==='g'||el.dataset.act){const f=ACT[el.dataset.act];if(f){e.preventDefault();f(el);if(el.closest('#ctx'))closeCtx()}}});
 $('#mov').addEventListener('click',e=>{if(e.target.id==='mov')closeModal()});
 $('#sov').addEventListener('click',e=>{if(e.target.id==='sov')closeSearch()});
@@ -3423,7 +3482,7 @@ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLower
  if(e.key==='Enter'&&e.target.id==='nidea'){ACT.addIdea()}});
 let rT;new ResizeObserver(()=>{clearTimeout(rT);rT=setTimeout(()=>{if(ui.view==='relations'&&ui.relMode==='graph')mountGraph();if(ui.view==='scene')drawStage()},250)}).observe($('#main'));
 
-async function start(){const had=await loadLocal();try{migrateTokArt()}catch(e){console.warn(e)}
+async function start(){const had=await loadLocal();await loadHandle();try{migrateTokArt()}catch(e){console.warn(e)}
  if(!had){S.sample=true;for(const x of sampleDocs())S.docs.set(x.id,x)}
  const ws=docs('world');if(S.sample||ws.length===1){ui.world=ws[0].id;ui.view='overview'}
  applyLook();render();
