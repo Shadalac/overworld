@@ -3,10 +3,13 @@ OVERWORLD — standalone world-building tool
 
 WHAT'S IN THIS FOLDER
   index.html      The whole app. This is the only file you need on a computer.
-  manifest.json   \
-  sw.js            > Only needed to install OverWorld as an app (iPad, phone, or desktop)
-  icon-192.png     >
-  icon-512.png    /
+  manifest.json          \
+  sw.js                   |
+  icon.svg                |  Only needed to install OverWorld as an app
+  icon-192.png             > (iPad, phone, or desktop). Upload all of these
+  icon-512.png            |  to GitHub alongside index.html.
+  icon-maskable-512.png   |
+  apple-touch-icon.png   /
 
 ON A COMPUTER (Windows, Mac, Linux)
   Double-click index.html. It opens in your browser and works offline.
